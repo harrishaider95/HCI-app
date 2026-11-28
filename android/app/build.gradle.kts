@@ -19,11 +19,11 @@ val releaseAiBaseUrl: String = (project.findProperty("examready.releaseAiBaseUrl
 
 val firebaseAppIdOverride: String = (project.findProperty("examready.firebaseAppId") as String?)
     ?.takeIf { it.isNotBlank() }
-    ?: "1:278955961231:web:b6c56e4347a54e705c39fa"
+    ?: "1:562484852130:android:54629052f8e01080022efb"
 
 val googleWebClientIdOverride: String = (project.findProperty("examready.googleWebClientId") as String?)
     ?.takeIf { it.isNotBlank() }
-    ?: "278955961231-q6biusm3m1mp8j57vs303qqff11pfl5p.apps.googleusercontent.com"
+    ?: "562484852130-7rhnbo14gi8ffbc3bfrotiefkhbh5isr.apps.googleusercontent.com"
 
 android {
     namespace = "com.examready.app"
@@ -41,7 +41,7 @@ android {
         buildConfigField(
             "String",
             "FIREBASE_PROJECT_ID",
-            "\"peerless-aggregator-sq7xb\""
+            "\"examready-16195\""
         )
         buildConfigField(
             "String",
@@ -51,22 +51,22 @@ android {
         buildConfigField(
             "String",
             "FIREBASE_API_KEY",
-            "\"AIzaSyAYGTGoray6MU8GHEbk98FAvniLpHhJ2Qc\""
+            "\"AIzaSyAhKGeDmxSbaxd5WkDVVedwyRgjNQ5QfxE\""
         )
         buildConfigField(
             "String",
             "FIREBASE_STORAGE_BUCKET",
-            "\"peerless-aggregator-sq7xb.firebasestorage.app\""
+            "\"examready-16195.firebasestorage.app\""
         )
         buildConfigField(
             "String",
             "FIREBASE_SENDER_ID",
-            "\"278955961231\""
+            "\"562484852130\""
         )
         buildConfigField(
             "String",
             "FIRESTORE_DATABASE_ID",
-            "\"ai-studio-3743cbe3-9a82-4b4c-aea6-5da65bb8aee0\""
+            "\"(default)\""
         )
         buildConfigField(
             "String",
@@ -75,12 +75,30 @@ android {
         )
     }
 
+    signingConfigs {
+        create("examready") {
+            val ksPath = System.getenv("KEYSTORE_PATH")
+            if (!ksPath.isNullOrBlank() && file(ksPath).exists()) {
+                storeFile = file(ksPath)
+                storePassword = System.getenv("KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("KEY_ALIAS")
+                keyPassword = System.getenv("KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         debug {
+            if (!System.getenv("KEYSTORE_PATH").isNullOrBlank()) {
+                signingConfig = signingConfigs.getByName("examready")
+            }
             isDebuggable = true
             buildConfigField("String", "AI_BASE_URL", "\"$debugAiBaseUrl\"")
         }
         release {
+            if (!System.getenv("KEYSTORE_PATH").isNullOrBlank()) {
+                signingConfig = signingConfigs.getByName("examready")
+            }
             isDebuggable = false
             isMinifyEnabled = true
             isShrinkResources = true

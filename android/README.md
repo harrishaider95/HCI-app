@@ -1,6 +1,6 @@
 # ExamReady — Native Android (Kotlin + Jetpack Compose)
 
-This directory contains the native Android Gradle project for **ExamReady**, built with Kotlin, Jetpack Compose (Material 3), Navigation Compose, MVVM + `StateFlow`, Room offline persistence, DataStore Preferences, WorkManager notifications, Firebase Auth & Cloud Firestore (`peerless-aggregator-sq7xb` / `ai-studio-3743cbe3-9a82-4b4c-aea6-5da65bb8aee0`), and Retrofit integration with the existing Express AI backend (`../server.ts`).
+This directory contains the native Android Gradle project for **ExamReady**, built with Kotlin, Jetpack Compose (Material 3), Navigation Compose, MVVM + `StateFlow`, Room offline persistence, DataStore Preferences, WorkManager notifications, Firebase Auth & Cloud Firestore (`examready-16195), and Retrofit integration with the existing Express AI backend (`../server.ts`).
 
 ## Running Locally
 

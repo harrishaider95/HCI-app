@@ -425,12 +425,13 @@ fun GuessPaperActionsScreen(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            listOf(
+            listOf<Pair<String, () -> Unit>>(
                 "Practise as a timed paper" to onPractiseTimed,
                 "Practise by section" to onPractiseBySection,
                 "Download as PDF to print" to {
                     val file = PdfExporter.exportGuessPaperPdf(context, state.guessPaper)
                     PdfExporter.sharePdfFile(context, file)
+                    Unit
                 },
                 "Study the topics first" to onStudyTopicsFirst
             ).forEach { (label, action) ->

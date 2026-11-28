@@ -1,0 +1,402 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Student, teacher, parent, or admin account profile and preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "role": { "type": "string", "enum": ["student", "teacher", "parent", "admin"] },
+        "examCategory": { "type": "string", "maxLength": 80 },
+        "board": { "type": "string", "maxLength": 100 },
+        "classLevel": { "type": "string", "maxLength": 60 },
+        "group": { "type": "string", "maxLength": 60 },
+        "examDate": { "type": "string", "maxLength": 40 },
+        "examYear": { "type": "number" },
+        "dailyHours": { "type": "number" },
+        "targetMarks": { "type": "number" },
+        "language": { "type": "string", "enum": ["en", "ur"] },
+        "textSize": { "type": "string", "enum": ["normal", "large"] },
+        "onboardingCompleted": { "type": "boolean" },
+        "socialEnabled": { "type": "boolean" },
+        "studyStreak": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "role", "onboardingCompleted", "socialEnabled", "createdAt", "updatedAt"]
+    },
+    "Subject": {
+      "title": "Subject",
+      "description": "Examination subject belonging to a student.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "color": { "type": "string", "maxLength": 30 },
+        "examDate": { "type": "string", "maxLength": 40 },
+        "targetMarks": { "type": "number" },
+        "preparationLevel": { "type": "string", "enum": ["Just starting", "Some done", "Mostly done", "Revising"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "name", "color", "preparationLevel", "createdAt", "updatedAt"]
+    },
+    "Topic": {
+      "title": "Topic",
+      "description": "Chapter or topic with historical weightage, mastery, and SM-2 spaced repetition state.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "chapterNumber": { "type": "number" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "difficulty": { "type": "string", "enum": ["Easy", "Medium", "Hard"] },
+        "estimatedMinutes": { "type": "number" },
+        "actualMinutes": { "type": "number" },
+        "historicalMarks": { "type": "number" },
+        "frequencyCount": { "type": "number" },
+        "totalPapersAnalyzed": { "type": "number" },
+        "status": { "type": "string", "enum": ["Not Started", "In Progress", "Studied", "Needs Revision", "Mastered"] },
+        "confidenceRating": { "type": "number" },
+        "masteryScore": { "type": "number" },
+        "lastQuizScore": { "type": "number" },
+        "lastWrittenScore": { "type": "number" },
+        "sm2Interval": { "type": "number" },
+        "sm2EaseFactor": { "type": "number" },
+        "sm2Repetitions": { "type": "number" },
+        "nextRevisionAt": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "subjectId", "subjectName", "name", "difficulty", "estimatedMinutes", "historicalMarks", "frequencyCount", "totalPapersAnalyzed", "status", "masteryScore", "createdAt", "updatedAt"]
+    },
+    "StudyPlanItem": {
+      "title": "StudyPlanItem",
+      "description": "Scheduled daily or weekly study block with priority score and explanation.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectId": { "type": "string", "maxLength": 128 },
+        "subjectName": { "type": "string", "maxLength": 100 },
+        "topicId": { "type": "string", "maxLength": 128 },
+        "topicName": { "type": "string", "maxLength": 160 },
+        "scheduledDate": { "type": "string", "maxLength": 40 },
+        "scheduledTime": { "type": "string", "maxLength": 40 },
+        "durationMinutes": { "type": "number" },
+        "type": { "type": "string", "enum": ["study", "revision", "quiz", "paper"] },
+        "status": { "type": "string", "enum": ["planned", "in_progress", "done", "missed"] },
+        "priorityScore": { "type": "number" },
+        "reason": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "subjectName", "topicName", "scheduledDate", "durationMinutes", "type", "status", "createdAt", "updatedAt"]
+    },
+    "StudySession": {
+      "title": "StudySession",
+      "description": "Logged Pomodoro or focused study timer session.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectName": { "type": "string", "maxLength": 100 },
+        "topicId": { "type": "string", "maxLength": 128 },
+        "topicName": { "type": "string", "maxLength": 160 },
+        "durationMinutes": { "type": "number" },
+        "mode": { "type": "string", "enum": ["pomodoro", "custom"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "subjectName", "topicName", "durationMinutes", "mode", "createdAt"]
+    },
+    "QuizAttempt": {
+      "title": "QuizAttempt",
+      "description": "Completed quiz, mock exam, past paper, or quick recall result.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 200 },
+        "mode": { "type": "string", "enum": ["chapter_quiz", "past_paper", "mock_test", "custom_test", "guess_paper", "surprise_recall"] },
+        "subjectName": { "type": "string", "maxLength": 100 },
+        "topicId": { "type": "string", "maxLength": 128 },
+        "score": { "type": "number" },
+        "totalMarks": { "type": "number" },
+        "percentage": { "type": "number" },
+        "correctCount": { "type": "number" },
+        "incorrectCount": { "type": "number" },
+        "unattemptedCount": { "type": "number" },
+        "timeTakenSeconds": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "title", "mode", "subjectName", "score", "totalMarks", "percentage", "createdAt"]
+    },
+    "AnswerEvaluation": {
+      "title": "AnswerEvaluation",
+      "description": "AI handwritten answer evaluation and rubric breakdown.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectName": { "type": "string", "maxLength": 100 },
+        "chapterName": { "type": "string", "maxLength": 160 },
+        "questionText": { "type": "string", "maxLength": 1000 },
+        "extractedHandwriting": { "type": "string", "maxLength": 5000 },
+        "totalMarks": { "type": "number" },
+        "estimatedMarks": { "type": "number" },
+        "modelAnswer": { "type": "string", "maxLength": 4000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "subjectName", "questionText", "totalMarks", "estimatedMarks", "createdAt"]
+    },
+    "AiTutorSession": {
+      "title": "AiTutorSession",
+      "description": "AI Tutor step-by-step question solution record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectName": { "type": "string", "maxLength": 100 },
+        "chapterName": { "type": "string", "maxLength": 160 },
+        "extractedQuestion": { "type": "string", "maxLength": 2000 },
+        "conceptRequired": { "type": "string", "maxLength": 2000 },
+        "finalAnswer": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "subjectName", "extractedQuestion", "finalAnswer", "createdAt"]
+    },
+    "PastPaper": {
+      "title": "PastPaper",
+      "description": "Uploaded or verified past examination paper with AI-extracted questions.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "board": { "type": "string", "maxLength": 100 },
+        "subjectName": { "type": "string", "maxLength": 100 },
+        "year": { "type": "number" },
+        "paperType": { "type": "string", "enum": ["Annual", "Supplementary", "Entry Test"] },
+        "title": { "type": "string", "maxLength": 200 },
+        "totalMarks": { "type": "number" },
+        "questionsCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "board", "subjectName", "year", "title", "totalMarks", "createdAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "User notification or Quick Recall prompt.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "category": { "type": "string", "enum": ["lesson", "test", "revision", "recall", "challenge", "community", "progress"] },
+        "title": { "type": "string", "maxLength": 200 },
+        "body": { "type": "string", "maxLength": 600 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "category", "title", "body", "read", "createdAt"]
+    },
+    "InviteCode": {
+      "title": "InviteCode",
+      "description": "Private friend invitation code.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 32, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "ownerName", "active", "createdAt"]
+    },
+    "FriendRequest": {
+      "title": "FriendRequest",
+      "description": "Private friend connection or block record between two users.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fromUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fromName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "toUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "toName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "status": { "type": "string", "enum": ["pending", "accepted", "rejected", "blocked"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "fromUid", "fromName", "toUid", "toName", "status", "createdAt", "updatedAt"]
+    },
+    "Challenge": {
+      "title": "Challenge",
+      "description": "Private head-to-head quiz challenge between approved friends.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "creatorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "creatorName": { "type": "string", "maxLength": 100 },
+        "opponentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "opponentName": { "type": "string", "maxLength": 100 },
+        "subjectName": { "type": "string", "maxLength": 100 },
+        "topicName": { "type": "string", "maxLength": 160 },
+        "status": { "type": "string", "enum": ["pending", "active", "completed"] },
+        "creatorCompleted": { "type": "boolean" },
+        "opponentCompleted": { "type": "boolean" },
+        "creatorScore": { "type": "number" },
+        "opponentScore": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "creatorId", "creatorName", "opponentId", "opponentName", "subjectName", "topicName", "status", "creatorCompleted", "opponentCompleted", "createdAt", "updatedAt"]
+    },
+    "CommunityQuestion": {
+      "title": "CommunityQuestion",
+      "description": "Controlled academic Q&A doubt posted by a student.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "subjectName": { "type": "string", "maxLength": 100 },
+        "chapterName": { "type": "string", "maxLength": 160 },
+        "title": { "type": "string", "minLength": 3, "maxLength": 240 },
+        "body": { "type": "string", "minLength": 5, "maxLength": 3000 },
+        "status": { "type": "string", "enum": ["open", "answered", "flagged"] },
+        "answerCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "authorId", "authorName", "subjectName", "title", "body", "status", "answerCount", "createdAt", "updatedAt"]
+    },
+    "CommunityAnswer": {
+      "title": "CommunityAnswer",
+      "description": "Answer to a community question with explicit verification label.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "questionId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "body": { "type": "string", "minLength": 2, "maxLength": 3000 },
+        "verificationLabel": {
+          "type": "string",
+          "enum": ["Checked by Teacher", "Checked by Moderator", "Student Answer - Not Checked", "AI Suggested Answer - Not Verified"]
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "questionId", "authorId", "authorName", "body", "verificationLabel", "createdAt", "updatedAt"]
+    },
+    "SharedAccess": {
+      "title": "SharedAccess",
+      "description": "Explicit student-controlled read-only sharing record for a teacher or parent.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "maxLength": 100 },
+        "viewerEmail": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "viewerRole": { "type": "string", "enum": ["teacher", "parent"] },
+        "shareScores": { "type": "boolean" },
+        "shareStudyHours": { "type": "boolean" },
+        "shareWeakTopics": { "type": "boolean" },
+        "shareSchedule": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "studentId", "studentName", "viewerEmail", "viewerRole", "shareScores", "shareStudyHours", "shareWeakTopics", "shareSchedule", "active", "createdAt", "updatedAt"]
+    },
+    "ModerationReport": {
+      "title": "ModerationReport",
+      "description": "Safety or content moderation report.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reporterId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetType": { "type": "string", "enum": ["question", "answer", "user", "paper"] },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "reason": { "type": "string", "minLength": 3, "maxLength": 500 },
+        "status": { "type": "string", "enum": ["open", "reviewed", "dismissed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "reporterId", "targetType", "targetId", "reason", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile and preferences owned by userId."
+    },
+    "/users/{userId}/subjects/{subjectId}": {
+      "schema": { "$ref": "#/entities/Subject" },
+      "description": "Student subjects."
+    },
+    "/users/{userId}/topics/{topicId}": {
+      "schema": { "$ref": "#/entities/Topic" },
+      "description": "Student topics with mastery and SM-2 state."
+    },
+    "/users/{userId}/studyPlan/{sessionId}": {
+      "schema": { "$ref": "#/entities/StudyPlanItem" },
+      "description": "Scheduled study sessions."
+    },
+    "/users/{userId}/studySessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/StudySession" },
+      "description": "Completed timer sessions."
+    },
+    "/users/{userId}/quizAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/QuizAttempt" },
+      "description": "Quiz and mock exam attempts."
+    },
+    "/users/{userId}/answerEvaluations/{evalId}": {
+      "schema": { "$ref": "#/entities/AnswerEvaluation" },
+      "description": "Handwritten answer evaluations."
+    },
+    "/users/{userId}/aiTutorSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/AiTutorSession" },
+      "description": "AI Tutor step-by-step solutions."
+    },
+    "/users/{userId}/pastPapers/{paperId}": {
+      "schema": { "$ref": "#/entities/PastPaper" },
+      "description": "Uploaded past papers and extracted questions."
+    },
+    "/users/{userId}/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "Student notifications."
+    },
+    "/inviteCodes/{codeId}": {
+      "schema": { "$ref": "#/entities/InviteCode" },
+      "description": "Private invite codes for friend connections."
+    },
+    "/friendRequests/{reqId}": {
+      "schema": { "$ref": "#/entities/FriendRequest" },
+      "description": "Friend connections and blocks."
+    },
+    "/challenges/{challengeId}": {
+      "schema": { "$ref": "#/entities/Challenge" },
+      "description": "Private quiz challenges between friends."
+    },
+    "/communityQuestions/{questionId}": {
+      "schema": { "$ref": "#/entities/CommunityQuestion" },
+      "description": "Academic Q&A posts."
+    },
+    "/communityQuestions/{questionId}/answers/{answerId}": {
+      "schema": { "$ref": "#/entities/CommunityAnswer" },
+      "description": "Community answers with verification labels."
+    },
+    "/sharedAccess/{shareId}": {
+      "schema": { "$ref": "#/entities/SharedAccess" },
+      "description": "Student-controlled read-only sharing snapshots for teachers and parents."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/ModerationReport" },
+      "description": "Safety and content moderation reports."
+    }
+  }
+}

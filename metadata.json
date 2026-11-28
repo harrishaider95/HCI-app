@@ -1,0 +1,6 @@
+{
+  "name": "ExamReady",
+  "description": "AI-powered adaptive learning and examination preparation platform for Pakistani Board Exams, MDCAT, ECAT, NUST NET, FAST, and LUMS.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

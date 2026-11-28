@@ -1,0 +1,1922 @@
+# PROJECT: EXAMREADY
+## AI-Powered Adaptive Learning and Examination Preparation Platform
+
+Act as a senior full-stack software engineer, AI engineer, UI/UX designer, database architect and educational technology specialist.
+
+I want you to build a complete, production-quality, responsive web application called **ExamReady**.
+
+This is not a simple study planner, task manager or quiz application. It is an integrated AI-powered examination preparation ecosystem designed primarily for Pakistani students preparing for board examinations, MDCAT, ECAT, NUST, FAST, LUMS and other university entrance examinations.
+
+I have attached a PDF containing 51 individual screen designs of my existing ExamReady concept. Study this PDF carefully before developing the application.
+
+Use it as the primary visual reference for the existing screens, navigation, sample information, layout, cards, colours and user experience.
+
+However, do not limit the application to those 51 screens. Extend the design to accommodate all the additional features described below.
+
+Your responsibility is to build an actual functional application, not merely a collection of static UI screens.
+
+---
+
+# PART 1: PROJECT VISION AND OBJECTIVES
+
+ExamReady should solve five major problems faced by students:
+
+1. Students do not know which topics they should study first.
+2. Students study topics but cannot accurately determine how much they actually remember.
+3. Students struggle to understand difficult questions and concepts.
+4. Students do not know how their written answers would be evaluated by an examiner.
+5. Students cannot easily identify important examination topics and practise questions based on actual examination trends.
+
+ExamReady must combine:
+
+- Intelligent study planning.
+- AI-powered learning assistance.
+- Historical examination paper analysis.
+- Adaptive quizzes and knowledge assessments.
+- AI-based handwritten answer evaluation.
+- Personalised learning recommendations.
+- Educational resources.
+- Controlled student collaboration.
+- Teacher and parent monitoring.
+
+The application must continuously learn from a student's study activities, quiz performance, confidence levels, mistakes and revision history to improve future recommendations.
+
+The main objective is to help students prepare more effectively, not simply spend more time studying.
+
+# PART 2: TARGET USERS AND EXAMINATIONS
+
+The application should support the following examination categories.
+
+### A. Pakistani Board Examinations
+
+Allow students to select:
+
+- Punjab Board (BISE).
+- Federal Board (FBISE).
+- KPK Boards.
+- Sindh Boards.
+- Balochistan Board.
+- Other supported boards.
+
+Students should select:
+
+- Class 9.
+- Class 10.
+- First Year / Class 11.
+- Second Year / Class 12.
+- Group: Pre-Medical, Pre-Engineering, ICS, General Science or other available groups.
+
+### B. Medical Entry Tests
+
+Support preparation for:
+
+- MDCAT.
+- Other supported medical university entrance examinations.
+
+### C. Engineering and University Entry Tests
+
+Include preparation profiles for:
+
+- ECAT.
+- NUST NET.
+- FAST Entry Test.
+- LUMS Admission Test.
+- GIKI Entry Test.
+- PIEAS Entry Test.
+- Other university entrance examinations.
+
+Do not assume that every examination has identical subjects, syllabus, paper patterns or marking schemes.
+
+Each examination must have its own configurable syllabus, question categories, marking rules, topic weightage and examination structure.
+
+Allow students to choose more than one examination profile.
+
+# PART 3: USER INTERFACE AND DESIGN SYSTEM
+
+Use the attached 51-screen PDF as the main design reference.
+
+### Visual identity
+
+Application name: ExamReady.
+
+Tagline: Know what to study first.
+
+Use a clean, modern, professional educational interface.
+
+Primary colours:
+- Royal blue: #2055A5.
+- Light blue: #EAF1FF.
+- Background: #F5F7FB.
+- White: #FFFFFF.
+- Main text: #202938.
+- Secondary text: #687386.
+- Success: soft green.
+- Warning: soft amber.
+- Error: soft red.
+
+Use:
+- Rounded cards.
+- Consistent spacing.
+- Clear typography.
+- Subtle shadows.
+- Professional icons.
+- Progress indicators.
+- Interactive charts.
+- Responsive navigation.
+- Accessible buttons and form controls.
+
+Avoid excessive gradients, unnecessary animations, cluttered dashboards and childish illustrations.
+
+### Responsive navigation
+
+Desktop navigation:
+
+- Home
+- Study
+- Practice
+- AI Tutor
+- Progress
+- Community
+- Profile
+
+Use a clean sidebar or top navigation, depending on screen width.
+
+Mobile navigation should use a compact bottom navigation bar.
+
+The entire application must adapt properly to smaller screens.
+
+Maintain the same design language across all screens.
+
+# PART 4: USER AUTHENTICATION AND ONBOARDING
+
+## Screen 1: Landing Page
+
+Create a professional landing page containing:
+
+- ExamReady logo.
+- Application tagline.
+- Short explanation of the platform.
+- Main features.
+- How ExamReady works.
+- Supported examinations.
+- Sign Up button.
+- Log In button.
+- Feature preview sections.
+
+## Screen 2: Registration
+
+Fields:
+
+- Full name.
+- Email.
+- Password.
+- Confirm password.
+- Agree to Terms and Privacy Policy.
+
+Implement proper form validation and password security.
+
+## Screen 3: Login
+
+Include:
+
+- Email.
+- Password.
+- Show/hide password.
+- Remember me.
+- Forgot password.
+- Login button.
+
+## Screen 4: Password Recovery
+
+Allow users to request a password-reset email.
+
+Display success, error and expired-link states.
+
+## Screen 5: Examination Setup
+
+Ask students to select:
+
+- Examination category.
+- Board or university.
+- Class or academic level.
+- Study group.
+- Subjects.
+- Examination date.
+- Examination year.
+
+## Screen 6: Preparation Assessment
+
+For every selected subject, ask students about their current preparation:
+
+- Just starting.
+- Some preparation completed.
+- Mostly completed.
+- Currently revising.
+
+Also collect:
+
+- Daily available study hours.
+- Preferred study schedule.
+- Current confidence.
+- Daily reminder preferences.
+
+## Screen 7: Preparation Goals
+
+Allow students to configure:
+
+- Target examination.
+- Target marks or score.
+- Daily study goal.
+- Weekly study goal.
+- Preferred revision buffer.
+- Notification settings.
+
+After onboarding, automatically generate the student's initial preparation plan.
+
+# PART 5: STUDENT DASHBOARD
+
+This is the most important screen.
+
+The dashboard must answer:
+
+**What should I study today, why should I study it, and how well am I progressing?**
+
+Include the following sections.
+
+### 1. Personal greeting
+
+Example:
+
+Good evening, Hamza!
+
+Your preparation is improving. Here is what needs your attention today.
+
+### 2. Examination countdown
+
+Display:
+
+- Next examination.
+- Remaining days.
+- Examination category.
+- Preparation completion percentage.
+
+### 3. Today's recommended study topic
+
+Create a prominent card containing:
+
+- Subject.
+- Chapter.
+- Topic.
+- Expected marks.
+- Historical paper frequency.
+- Difficulty.
+- Estimated study time.
+- Reason for recommendation.
+
+Example:
+
+Physics – Current Electricity
+
+12 marks | Appeared in 5 of 6 papers | High priority
+
+Why this topic?
+
+It carries significant historical examination weightage, remains incomplete and has a high relevance to your upcoming examination.
+
+Button: Continue Learning.
+
+### 4. Today's study goals
+
+Display:
+
+- Planned study hours.
+- Completed study hours.
+- Remaining time.
+- Today's scheduled topics.
+- Completion percentage.
+
+### 5. Preparation overview
+
+Display:
+
+- Overall syllabus coverage.
+- Average quiz score.
+- Written answer performance.
+- Revision completion.
+- Current study streak.
+
+Clearly distinguish syllabus completion from actual mastery.
+
+### 6. Upcoming examinations
+
+Display examination dates, countdowns and preparation status.
+
+### 7. Important notifications
+
+Examples:
+
+- You have not revised Electromagnetic Induction for 7 days.
+- Your performance in Chemistry has improved.
+- Your Mathematics quiz performance has decreased.
+- A new important question has been identified in Physics.
+
+### 8. Quick access
+
+Provide shortcuts to:
+
+- AI Tutor.
+- Upload Question.
+- Check Written Answer.
+- Start Surprise Quiz.
+- Past Papers.
+- Study Plan.
+
+# PART 6: INTELLIGENT STUDY PLANNER
+
+Build a proper study planning engine.
+
+## Subject Management
+
+Students should be able to:
+
+- Add subjects.
+- Edit subjects.
+- Delete subjects.
+- Select subject colours.
+- Set examination dates.
+- Set target marks.
+- View subject progress.
+
+## Topic Management
+
+Every subject should contain multiple chapters and topics.
+
+Each topic should have:
+
+- Topic name.
+- Chapter name.
+- Description.
+- Difficulty level.
+- Estimated study time.
+- Historical marks weightage.
+- Examination frequency.
+- Preparation status.
+- Confidence rating.
+- Revision history.
+- Associated questions.
+- Learning resources.
+
+Topic status:
+
+- Not Started.
+- In Progress.
+- Studied.
+- Needs Revision.
+- Mastered.
+
+## Bulk Syllabus Import
+
+Allow students to:
+
+- Paste syllabus text.
+- Upload a syllabus PDF.
+- Upload a document.
+- Extract chapters and topics using AI.
+- Review extracted information.
+- Edit incorrect information.
+- Confirm imported topics.
+
+Never silently add incorrectly extracted topics.
+
+## Intelligent Priority Engine
+
+This is one of the central components of ExamReady.
+
+Do not simply sort topics according to examination dates.
+
+Build a recommendation engine using:
+
+1. Historical marks weightage.
+2. Frequency in previous examination papers.
+3. Student's current knowledge.
+4. Topic difficulty.
+5. Remaining preparation time.
+6. Estimated study duration.
+7. Upcoming examination date.
+8. Previous quiz performance.
+9. Revision history.
+10. Topic dependencies where relevant.
+
+The system should calculate a priority score and generate a recommended study order.
+
+Use configurable weights and document the calculation.
+
+For example:
+
+Priority Score =
+- Historical examination importance.
+- Topic weakness.
+- Examination urgency.
+- Revision requirement.
+- Estimated learning effort.
+
+The system should explain why every topic has been recommended.
+
+Example:
+
+"Study Electromagnetic Induction today because it appeared in all 6 analysed past papers, your last quiz score was 45%, and your examination is approaching."
+
+Do not make recommendations without showing their reasons.
+
+## Intelligent Study Scheduling
+
+Generate a daily and weekly timetable based on:
+
+- Available study hours.
+- Upcoming examinations.
+- Topic importance.
+- Topic difficulty.
+- Estimated study duration.
+- Revision requirements.
+
+Compare three approaches internally:
+
+1. Equal distribution scheduling.
+2. Weighted-priority scheduling.
+3. Constraint-based scheduling.
+
+Prefer a constraint-based scheduling algorithm that respects daily capacity, deadlines, topic dependencies and revision buffers.
+
+Automatically recalculate the plan when students miss study sessions.
+
+If a plan becomes infeasible, explain the problem and provide alternatives.
+
+Example:
+
+Your remaining syllabus requires 18 hours, but only 12 study hours are available.
+
+Suggested actions:
+
+- Increase daily study time.
+- Prioritise high-weightage topics.
+- Reduce time spent on low-priority topics.
+- Revise the schedule.
+
+# PART 7: HISTORICAL PAST-PAPER ANALYSIS
+
+This is a major feature.
+
+Students should be able to upload past examination papers or select available verified papers.
+
+## Past Paper Library
+
+Display papers according to:
+
+- Examination.
+- Board or university.
+- Subject.
+- Year.
+- Paper type.
+- Annual or supplementary examination.
+
+Allow:
+
+- PDF uploads.
+- Image uploads.
+- Viewing papers.
+- Downloading permitted documents.
+- Tracking attempted papers.
+- Recording scores.
+
+## AI Past-Paper Analysis
+
+Use AI-based document processing to extract:
+
+- Questions.
+- MCQs.
+- Short questions.
+- Long questions.
+- Numerical problems.
+- Related chapters.
+- Related topics.
+- Marks allocated.
+- Examination year.
+
+Allow manual correction of extracted questions and marks.
+
+Store extracted questions in a structured database.
+
+## Topic Frequency Analysis
+
+Analyse previous examination papers.
+
+Example:
+
+Physics – Current Electricity:
+
+- 2024: Appeared.
+- 2023: Appeared.
+- 2022: Appeared.
+- 2021: Appeared.
+- 2020: Not found.
+- 2019: Appeared.
+
+Display:
+
+Appeared in 5 out of 6 analysed papers.
+
+12 historical marks.
+
+High historical frequency.
+
+Create charts showing:
+
+- Topic frequency.
+- Marks distribution.
+- MCQ frequency.
+- Short-question frequency.
+- Long-question frequency.
+- Changes across examination years.
+
+Every frequency claim must be traceable to actual analysed papers.
+
+Do not invent past-paper statistics.
+
+# PART 8: IMPORTANT AND PREDICTED EXAMINATION TOPICS
+
+Build an intelligent topic prediction module.
+
+The purpose is to help students identify topics that deserve more attention before their examinations.
+
+Support:
+
+- MDCAT.
+- ECAT.
+- NUST NET.
+- FAST.
+- LUMS.
+- Board examinations.
+- Other configured entrance tests.
+
+### Predicted Topics Screen
+
+Display topics ranked according to their historical importance and examination relevance.
+
+Each topic card must include:
+
+- Topic name.
+- Subject.
+- Historical frequency.
+- Historical marks.
+- Question examples.
+- Question type.
+- Estimated importance.
+- Evidence confidence.
+- Relevant examination.
+
+Example:
+
+Current Electricity
+
+High historical importance.
+
+Appeared in 5 of 6 analysed papers.
+
+Frequently tested areas:
+
+- Kirchhoff's laws.
+- Equivalent resistance.
+- Wheatstone bridge.
+- Resistivity.
+
+Show sample questions alongside each topic.
+
+### Important distinction
+
+Never tell students that a question is guaranteed to appear.
+
+Use labels such as:
+
+- Frequently Appearing.
+- High Historical Importance.
+- Moderate Historical Importance.
+- Limited Historical Evidence.
+
+Only show a numerical probability when a sufficiently representative dataset supports a defensible estimate.
+
+Display the years and papers supporting the prediction.
+
+If historical information is insufficient, clearly display that limitation.
+
+Do not present AI-generated questions as actual previous examination questions.
+
+# PART 9: AI-POWERED SURPRISE KNOWLEDGE CHECK
+
+Implement a feature called:
+
+**Quick Recall – Test What You Remember**
+
+This is an important differentiating feature.
+
+The purpose is to measure how much students actually remember without requiring them to open the practice section manually.
+
+### How it works
+
+The application periodically presents a short question to the student.
+
+For example:
+
+A student has studied Current Electricity and completed its quiz.
+
+Later, ExamReady displays:
+
+"Quick Recall! Let's see what you remember."
+
+Question:
+
+Why is the equivalent resistance of resistors connected in parallel smaller than the smallest individual resistance?
+
+Options:
+
+A. Current becomes zero.
+
+B. More paths are available for current.
+
+C. Voltage becomes zero.
+
+D. Resistance increases.
+
+The student selects an answer.
+
+The application immediately:
+
+- Checks the answer.
+- Displays the correct answer.
+- Explains the concept.
+- Records the result.
+- Updates the student's topic mastery.
+- Identifies knowledge gaps.
+- Recommends revision when necessary.
+
+### Surprise Question Intelligence
+
+Questions should be generated or selected using:
+
+- Previously studied topics.
+- Previous mistakes.
+- Low-confidence topics.
+- Topics not revised recently.
+- Previous quiz performance.
+- Spaced-repetition intervals.
+
+Support:
+
+- MCQs.
+- Conceptual questions.
+- Numerical questions.
+- Short questions.
+- Image-based questions.
+
+### Scheduling
+
+Allow students to configure:
+
+- Question frequency.
+- Number of daily questions.
+- Preferred notification times.
+- Quiet hours.
+- Enable/disable surprise questions.
+
+Do not interrupt active examinations, quizzes or focused study sessions.
+
+The purpose is to test retention, not disturb students.
+
+### Retention Analytics
+
+Show:
+
+- Correct answers.
+- Incorrect answers.
+- Topics remembered successfully.
+- Topics frequently forgotten.
+- Retention trend.
+- Recommended revision topics.
+
+# PART 10: AI TUTOR – UPLOAD A QUESTION AND GET HELP
+
+Create a dedicated AI Tutor module.
+
+This feature should allow students to upload a picture of a question they cannot solve.
+
+### Upload Question Screen
+
+Provide:
+
+- Camera upload.
+- Image upload.
+- PDF upload.
+- Manual question entry.
+- Subject selection.
+- Chapter selection.
+- Question type.
+
+After uploading, the AI should:
+
+1. Read the question using image understanding and OCR.
+2. Identify the subject and topic.
+3. Understand what the question requires.
+4. Identify relevant formulas and concepts.
+5. Solve the question.
+6. Explain the solution step by step.
+7. Provide the final answer.
+8. Identify common mistakes.
+9. Suggest related questions.
+
+### Answer Presentation
+
+Use a structured layout.
+
+**Question Identified**
+
+Show the extracted question so the student can correct OCR mistakes.
+
+**Concept Required**
+
+Explain the relevant concept in simple language.
+
+**Step-by-Step Solution**
+
+Step 1: Identify the given information.
+
+Step 2: Identify the required formula.
+
+Step 3: Substitute the values.
+
+Step 4: Perform the calculation.
+
+Step 5: Present the final answer with units.
+
+**Final Answer**
+
+Highlight the final result.
+
+**Common Mistakes**
+
+Explain mistakes students usually make.
+
+**Test Yourself**
+
+Generate one similar question to check understanding.
+
+### Important requirements
+
+- Use simple, student-friendly explanations.
+- Support mathematical notation.
+- Support diagrams where necessary.
+- Support Physics, Chemistry, Mathematics, Biology and other selected subjects.
+- Do not hallucinate unreadable questions.
+- Ask students to confirm unclear extracted text.
+- Do not provide an unsupported answer when the image is unreadable.
+
+# PART 11: AI HANDWRITTEN ANSWER EVALUATION
+
+This is another major feature.
+
+Create a dedicated module named:
+
+**AI Answer Checker**
+
+Students should be able to write answers on paper, take a picture and upload them for evaluation.
+
+### Screen: Upload Written Answer
+
+Fields:
+
+- Examination type.
+- Board or university.
+- Subject.
+- Chapter.
+- Question.
+- Total marks.
+- Upload answer image.
+
+Allow multiple images for lengthy answers.
+
+### AI Evaluation Process
+
+The system must:
+
+1. Extract handwritten text.
+2. Identify the question.
+3. Understand the student's written response.
+4. Compare it with a model answer or available marking scheme.
+5. Identify correct concepts.
+6. Identify missing points.
+7. Identify incorrect statements.
+8. Evaluate the answer against the marking criteria.
+9. Suggest improvements.
+
+### Evaluation Result Screen
+
+Display:
+
+**Your Answer Evaluation**
+
+Example:
+
+Question: Explain Kirchhoff's laws.
+
+Total Marks: 5.
+
+Estimated Marks: 3/5.
+
+Breakdown:
+
+- First law correctly explained: 1 mark.
+- Conservation of charge: 1 mark.
+- Second law explanation: 0 marks.
+- Conservation of energy: 1 mark.
+- Diagram: 0 marks.
+
+### Detailed Feedback
+
+Divide the evaluation into:
+
+1. What you did correctly.
+2. What you missed.
+3. What was incorrect.
+4. What the examiner expects.
+5. How to improve the answer.
+6. Suggested model answer.
+
+### Writing Improvement
+
+Give feedback on:
+
+- Answer structure.
+- Conceptual accuracy.
+- Mathematical correctness.
+- Important keywords.
+- Diagrams.
+- Units.
+- Presentation.
+- Relevant steps.
+
+For numerical questions, evaluate the formula, substitution, calculations and final answer separately.
+
+### Marking Integrity
+
+The application must use the selected examination's marking criteria whenever available.
+
+If an official marking scheme is unavailable, use a clearly labelled AI-generated rubric.
+
+Never claim that AI marks are identical to official examiner marks.
+
+Display:
+
+"These are estimated practice marks, not official examination results."
+
+Allow students to correct incorrectly recognised handwriting before evaluation.
+
+Store previous evaluations so students can track improvement.
+
+# PART 12: AI-GENERATED LEARNING RESOURCES
+
+For every topic, provide additional learning resources.
+
+Create a section called:
+
+**Understand This Topic Better**
+
+Display:
+
+- YouTube video recommendations.
+- Educational websites.
+- Relevant articles.
+- Concept explanations.
+- Related practice questions.
+- Useful diagrams.
+- Relevant downloadable materials where legally available.
+
+### Resource Recommendation Logic
+
+Use:
+
+- Subject.
+- Chapter.
+- Topic.
+- Student's academic level.
+- Language preference.
+- Difficulty level.
+
+Example:
+
+Topic: Electromagnetic Induction.
+
+Recommended resources:
+
+1. Concept explanation video.
+2. Numerical problem-solving video.
+3. Faraday's law explanation.
+4. Lenz's law interactive resource.
+5. Related practice questions.
+
+Provide clickable external links.
+
+Use YouTube search or the YouTube Data API where configured.
+
+Use Google Search grounding or an appropriate search integration for educational websites.
+
+Verify that resources actually relate to the topic.
+
+Show:
+
+- Resource title.
+- Website or channel.
+- Short description.
+- Content type.
+- Link.
+
+Never invent URLs or display fabricated video recommendations.
+
+# PART 13: PRACTICE AND EXAMINATION SIMULATION
+
+Create a complete Practice section.
+
+It should contain:
+
+1. Past Papers.
+2. Topic-Wise Questions.
+3. Chapter Quizzes.
+4. MCQ Practice.
+5. Short Questions.
+6. Long Questions.
+7. Numerical Practice.
+8. Guess Papers.
+9. Predicted Topics.
+10. Full-Length Mock Tests.
+11. Custom Test Generator.
+
+### Quiz Screen
+
+Include:
+
+- Question number.
+- Total questions.
+- Question.
+- Multiple options.
+- Timer.
+- Mark for review.
+- Previous and next.
+- Submit.
+
+Show explanations after the appropriate answer-checking stage.
+
+### Custom Test Generator
+
+Allow students to configure:
+
+- Subject.
+- Chapters.
+- Topics.
+- Number of questions.
+- Difficulty.
+- MCQs or written questions.
+- Examination duration.
+- Total marks.
+
+Generate a balanced examination-style test.
+
+### Mock Examination
+
+Provide an examination environment with:
+
+- Examination timer.
+- Question navigation.
+- Section navigation.
+- Mark for review.
+- Answer status.
+- Automatic submission when time expires.
+- Results and analysis.
+
+Do not use actual official paper claims for generated mock tests.
+
+Label generated questions appropriately.
+
+# PART 14: QUIZ RESULTS AND PERFORMANCE ANALYTICS
+
+After every test, display:
+
+- Total score.
+- Percentage.
+- Correct answers.
+- Incorrect answers.
+- Unattempted questions.
+- Time taken.
+- Subject performance.
+- Topic-wise performance.
+- Difficulty-wise performance.
+
+Create a weak-topic analysis.
+
+Example:
+
+Current Electricity:
+
+- Ohm's Law: 90%.
+- Series and Parallel: 45%.
+- Kirchhoff's Laws: 60%.
+- Wheatstone Bridge: 35%.
+
+Recommendation:
+
+Revise Wheatstone Bridge and Series and Parallel.
+
+Include:
+
+- Review wrong answers.
+- View explanations.
+- Retake quiz.
+- Add weak topics to revision plan.
+
+All results should feed into the student's preparation and mastery model.
+
+# PART 15: ADAPTIVE REVISION SYSTEM
+
+Create an intelligent revision system.
+
+A topic should not be considered mastered simply because the student marked it completed.
+
+Mastery must depend on multiple signals:
+
+- Quiz performance.
+- Surprise question performance.
+- Confidence rating.
+- Written answer evaluation.
+- Revision history.
+- Time since last revision.
+
+Implement a spaced-repetition algorithm such as SM-2 initially.
+
+Topics with poor recall should return sooner.
+
+Topics with strong recall can receive longer revision intervals.
+
+Create:
+
+- Revision due today.
+- Upcoming revision.
+- Overdue revision.
+- Weak topics.
+- Mastered topics.
+
+Allow students to revise using:
+
+- MCQs.
+- Flashcards.
+- Short questions.
+- AI-generated questions.
+- Past-paper questions.
+
+# PART 16: ASK A QUESTION – STUDENT LEARNING COMMUNITY
+
+Create a controlled academic question-and-answer section.
+
+Students should be able to post academic doubts.
+
+Example:
+
+"Why is equivalent resistance less than the smallest resistor in a parallel circuit?"
+
+### Question Submission
+
+Allow:
+
+- Text questions.
+- Image attachments.
+- Subject selection.
+- Chapter selection.
+- Topic selection.
+
+### Responses
+
+Allow approved friends and teachers to answer.
+
+Each response must show an honest verification label:
+
+- Checked by Teacher.
+- Checked by Moderator.
+- Student Answer – Not Checked.
+- AI Suggested Answer – Not Verified.
+
+A teacher or authorised moderator can mark a suitable answer as Checked.
+
+Never automatically label an AI answer as teacher-verified.
+
+### Community Safety
+
+Provide:
+
+- Report button.
+- Block button.
+- Delete own question.
+- Edit own question.
+- Moderation tools.
+
+No unrestricted public messaging.
+
+# PART 17: CHALLENGE A FRIEND
+
+Implement a private academic competition feature.
+
+Students can challenge approved friends to complete the same quiz.
+
+### Challenge Creation
+
+Allow students to select:
+
+- Friend.
+- Subject.
+- Chapter.
+- Topic.
+- Quiz length.
+- Difficulty.
+
+Example:
+
+"Hamza challenged you!"
+
+Current Electricity – 10 Questions.
+
+### Challenge Process
+
+Both students receive the same question set.
+
+They can attempt it independently.
+
+Do not reveal one student's answers to the other before both have completed the challenge.
+
+### Challenge Results
+
+Display:
+
+- Student A's score.
+- Student B's score.
+- Time taken.
+- Questions answered differently.
+- Correct answers.
+- Topics where both students need improvement.
+
+Keep the competition friendly and educational.
+
+Avoid public leaderboards by default.
+
+# PART 18: FRIENDS AND PRIVATE STUDY CONNECTIONS
+
+Implement a restricted friend system.
+
+Allow students to connect using:
+
+- Private invitation links.
+- Invitation codes.
+- Explicitly approved friend requests.
+
+No public searchable student profiles.
+
+No stranger messaging.
+
+Students must be able to:
+
+- Accept requests.
+- Reject requests.
+- Remove friends.
+- Block users.
+- Report inappropriate behaviour.
+
+All social features must be disabled by default and independently configurable in Settings.
+
+# PART 19: TEACHER AND PARENT DASHBOARD
+
+Implement a read-only monitoring system.
+
+There must be separate permissions for students, teachers and parents.
+
+### Teacher View
+
+Teachers should be able to see only students who have explicitly granted access or been enrolled through an authorised class arrangement.
+
+Display:
+
+- Class preparation overview.
+- Weak subjects.
+- Weak chapters.
+- Topic-wise performance trends.
+- Revision activity.
+- Class-level learning gaps.
+
+Teachers must not be able to modify student answers, scores or study records.
+
+### Parent View
+
+Parents should receive a weekly summary containing:
+
+- Study hours.
+- Study consistency.
+- Completed topics.
+- Revision activity.
+- Upcoming examinations.
+- General preparation trends.
+
+Scores and private academic information must remain hidden unless the student explicitly chooses to share them.
+
+Parents should have read-only access.
+
+Do not provide parents with unrestricted access to private student discussions.
+
+# PART 20: PROGRESS AND ANALYTICS DASHBOARD
+
+Build a detailed analytics section.
+
+Include:
+
+### Overall Progress
+
+- Total subjects.
+- Total chapters.
+- Completed topics.
+- Remaining topics.
+- Overall syllabus coverage.
+
+### Academic Performance
+
+- Average quiz score.
+- Written answer performance.
+- Subject-wise performance.
+- Improvement over time.
+
+### Learning Behaviour
+
+- Daily study hours.
+- Weekly study hours.
+- Study streak.
+- Revision consistency.
+- Time spent per topic.
+
+### Weakness Analysis
+
+Identify:
+
+- Weakest subjects.
+- Weakest topics.
+- Frequently incorrect concepts.
+- Questions requiring revision.
+
+### Readiness Assessment
+
+Calculate an estimated preparation readiness score using:
+
+- Topic coverage.
+- Knowledge retention.
+- Quiz performance.
+- Written answer performance.
+- Revision consistency.
+
+Display the components contributing to the score.
+
+Do not confuse this score with guaranteed examination marks.
+
+Provide interactive charts and graphs.
+
+# PART 21: STUDY TIMER AND PRODUCTIVITY
+
+Implement a Pomodoro-style study timer.
+
+Features:
+
+- 25-minute study session.
+- 5-minute break.
+- Custom timer.
+- Pause.
+- Resume.
+- Stop.
+- Session history.
+- Time per subject.
+- Time per topic.
+
+Compare estimated study time against actual study time.
+
+Use previous sessions to improve future study-time estimates.
+
+# PART 22: NOTIFICATIONS AND REMINDERS
+
+Create a notification centre.
+
+Support:
+
+- Daily study reminders.
+- Examination countdown reminders.
+- Revision reminders.
+- Surprise questions.
+- Challenge invitations.
+- Friend requests.
+- Answer responses.
+- Teacher feedback.
+- Weekly summaries.
+
+Allow users to control notification frequency and categories.
+
+Provide quiet hours.
+
+Never use guilt-inducing notifications.
+
+# PART 23: PROFILE AND SETTINGS
+
+### Student Profile
+
+Display:
+
+- Name.
+- Email.
+- Academic level.
+- Board.
+- Selected examinations.
+- Subjects.
+- Study goals.
+- Preparation statistics.
+
+### Settings
+
+Include:
+
+- Edit profile.
+- Change password.
+- Daily study hours.
+- Notification preferences.
+- Surprise question settings.
+- Social privacy.
+- Friend permissions.
+- Teacher sharing permissions.
+- Parent sharing permissions.
+- Data export.
+- Account deletion.
+- Logout.
+
+Every social feature must be off by default.
+
+Provide a privacy dashboard showing exactly what information is shared and with whom.
+
+# PART 24: ADMIN AND MODERATION PANEL
+
+Build a separate administrative interface.
+
+Only authorised administrators should access it.
+
+Features:
+
+- Manage users.
+- Manage subjects.
+- Manage examinations.
+- Manage examination templates.
+- Review uploaded past papers.
+- Review extracted questions.
+- Manage educational resources.
+- Moderate community questions.
+- Review reports.
+- Suspend abusive accounts.
+- Manage teacher verification.
+- Manage parent access requests.
+
+Admin access must use role-based permissions.
+
+Do not expose administrative functionality to ordinary students.
+
+# PART 25: DATABASE DESIGN
+
+Use Firebase Authentication for secure authentication.
+
+Use Cloud Firestore as the primary database.
+
+Use Firebase Storage for:
+
+- Past-paper PDFs.
+- Question images.
+- Handwritten answers.
+- Profile images.
+- Learning attachments.
+
+Design a scalable database structure containing collections for:
+
+1. users
+2. userProfiles
+3. examinationProfiles
+4. subjects
+5. chapters
+6. topics
+7. studyPlans
+8. studySessions
+9. quizQuestions
+10. quizAttempts
+11. surpriseQuestions
+12. revisionRecords
+13. pastPapers
+14. extractedQuestions
+15. topicFrequency
+16. aiTutorSessions
+17. answerEvaluations
+18. learningResources
+19. friendships
+20. challenges
+21. communityQuestions
+22. communityAnswers
+23. reports
+24. blockedUsers
+25. teacherAssignments
+26. parentConnections
+27. notifications
+28. weeklyReports
+
+Establish appropriate relationships and ownership rules.
+
+Every student's private information must be protected.
+
+Implement Firebase Security Rules so that users cannot access another student's private records.
+
+Teachers and parents must only access explicitly shared information.
+
+Use secure server-side functions for privileged operations.
+
+# PART 26: AI AND BACKEND ARCHITECTURE
+
+Use Google Gemini for:
+
+- Image understanding.
+- Question extraction.
+- Step-by-step question solving.
+- Handwriting recognition and evaluation.
+- Syllabus extraction.
+- Question generation.
+- Topic classification.
+- Learning recommendations.
+- Educational resource recommendations.
+- Answer explanations.
+
+All Gemini requests must be handled through a secure server-side layer.
+
+Never expose API keys in frontend code.
+
+Use structured JSON outputs for AI operations wherever possible.
+
+Validate AI responses before storing or displaying them.
+
+Implement:
+
+- Error handling.
+- Retry logic.
+- Request limits.
+- File size limits.
+- Image validation.
+- Authentication checks.
+- Usage tracking.
+- AI response logging without unnecessarily retaining sensitive uploaded content.
+
+If a feature requires an external API, clearly identify the required credentials and setup instructions.
+
+Never simulate a successful AI response when the API has failed.
+
+# PART 27: CORE TECHNICAL DIFFERENTIATOR
+
+The most important intellectual contribution of ExamReady should be its integrated adaptive learning engine.
+
+The system should combine:
+
+1. Historical examination analysis.
+2. Marks-weighted topic prioritisation.
+3. Personalised study scheduling.
+4. Surprise knowledge checks.
+5. Student performance tracking.
+6. Spaced repetition.
+7. Handwritten answer evaluation.
+8. Continuous weakness identification.
+
+For example:
+
+A student studies Current Electricity.
+
+The system observes:
+
+- The topic carries significant historical marks.
+- The student has studied the chapter.
+- The student scores 80% in the initial quiz.
+- A surprise question two days later is answered incorrectly.
+- The student uploads a written answer and receives 2/5 marks.
+
+The system should understand that the topic has been studied but is not yet mastered.
+
+It should then:
+
+- Reduce the topic's mastery estimate.
+- Identify the weak concept.
+- Recommend an explanation video.
+- Generate a similar question.
+- Schedule another revision.
+- Update the overall preparation plan.
+
+This feedback loop should be a central part of the application's implementation.
+
+# PART 28: SAMPLE DATA FOR THE FIRST DEMONSTRATION
+
+Create realistic demonstration data.
+
+Student:
+
+Name: Hamza Raza.
+
+Board: Punjab Board (BISE Lahore).
+
+Class: FSc Part 2.
+
+Group: Pre-Engineering.
+
+Examination Date: 15 January 2027.
+
+Subjects:
+
+- Physics.
+- Chemistry.
+- Mathematics.
+
+Use these sample Physics topics:
+
+| Topic | Historical Marks | Frequency |
+|---|---:|---:|
+| Current Electricity | 12 | 5/6 papers |
+| Electromagnetic Induction | 11 | 6/6 papers |
+| Electromagnetism | 10 | 5/6 papers |
+| Alternating Current | 8 | 4/6 papers |
+| Electronics | 8 | 4/6 papers |
+| Dawn of Modern Physics | 6 | 3/6 papers |
+| Atomic Spectra | 5 | 2/6 papers |
+
+Use these as demonstration records only.
+
+Clearly label the dataset as sample data and do not imply that these are independently verified current examination predictions.
+
+Create realistic sample:
+
+- MCQs.
+- Short questions.
+- Long questions.
+- Numerical questions.
+- Quiz attempts.
+- Study sessions.
+- Handwritten answer evaluations.
+- Learning resources.
+
+The sample application should be usable immediately after installation.
+
+# PART 29: COMPLETE SCREEN INVENTORY
+
+Create all the required screens and their corresponding states.
+
+At minimum, implement the following screen groups:
+
+### Authentication and Onboarding
+1. Landing page.
+2. Sign up.
+3. Login.
+4. Password reset.
+5. Examination selection.
+6. Subject selection.
+7. Preparation assessment.
+8. Goals and reminders.
+
+### Main Application
+9. Home dashboard.
+10. Study order.
+11. Subject listing.
+12. Subject details.
+13. Topic details.
+14. Add subject.
+15. Add topic.
+16. Bulk syllabus import.
+17. Study calendar.
+18. Daily study plan.
+19. Weekly study plan.
+20. Behind-schedule warning.
+21. Study timer.
+22. Topic completion confirmation.
+
+### AI and Learning
+23. AI Tutor.
+24. Upload question.
+25. Extracted question confirmation.
+26. AI step-by-step solution.
+27. Similar question practice.
+28. Upload handwritten answer.
+29. Answer image preview.
+30. AI answer evaluation.
+31. Marking breakdown.
+32. Answer improvement suggestions.
+33. Learning resource recommendations.
+
+### Practice and Examination
+34. Practice dashboard.
+35. Past-paper library.
+36. Past-paper viewer.
+37. Topic-wise questions.
+38. Important predicted topics.
+39. Topic frequency analysis.
+40. Chapter quiz.
+41. MCQ question screen.
+42. Short-answer practice.
+43. Long-answer practice.
+44. Quiz results.
+45. Mock examination.
+46. Mock examination results.
+47. Surprise question popup.
+48. Surprise question result.
+49. Revision dashboard.
+50. Revision session.
+
+### Social and Collaboration
+51. Community dashboard.
+52. Ask a question.
+53. Question detail.
+54. Answer discussion.
+55. Checked answer view.
+56. Friends list.
+57. Invite friend.
+58. Challenge creation.
+59. Challenge invitation.
+60. Challenge quiz.
+61. Challenge comparison.
+
+### Monitoring and Management
+62. Teacher dashboard.
+63. Teacher class performance.
+64. Parent dashboard.
+65. Weekly parent report.
+66. Progress dashboard.
+67. Weakness analysis.
+68. Study history.
+69. Notifications.
+70. Student profile.
+71. Privacy settings.
+72. Social settings.
+73. Account settings.
+74. Admin dashboard.
+75. Content moderation.
+
+Also create appropriate loading, empty, error, success, confirmation and permission-denied states.
+
+These are functional routes, not merely screenshots.
+
+# PART 30: APPLICATION QUALITY REQUIREMENTS
+
+The application must satisfy the following requirements.
+
+### Functionality
+
+- Every button must perform its intended action.
+- Every form must validate its input.
+- Navigation must work.
+- Data must persist.
+- Authentication must work.
+- AI features must call actual backend AI services.
+- Uploaded files must be stored securely.
+- Charts must use actual application data.
+- Search and filters must work.
+- Users must be able to edit and delete their own permitted records.
+
+Do not create decorative buttons that do nothing.
+
+Do not populate every screen with hardcoded values.
+
+### Security
+
+- Implement authentication.
+- Implement role-based access.
+- Protect private student data.
+- Secure file uploads.
+- Validate user input.
+- Apply database security rules.
+- Protect API credentials.
+- Implement report and block functionality.
+- Provide account deletion.
+
+### Privacy for Younger Students
+
+Because some students may be under 18:
+
+- No public student profiles.
+- No stranger messaging.
+- Friends must join through invitation links or codes.
+- Social features must be disabled by default.
+- Scores must never be shared automatically.
+- Students control what information they share.
+- Teacher and parent views must be read-only.
+- Provide reporting and blocking mechanisms.
+
+Apply appropriate consent and age-related privacy safeguards.
+
+### Performance
+
+- Optimise images.
+- Use pagination for large question collections.
+- Avoid unnecessary database queries.
+- Implement loading states.
+- Use reusable components.
+- Make the application responsive.
+- Ensure good performance on average internet connections.
+
+# PART 31: DEVELOPMENT APPROACH
+
+Do not attempt to generate 75 disconnected screens without a functioning architecture.
+
+Build the application in organised phases.
+
+### Phase 1: Foundation
+
+Implement:
+
+- Project structure.
+- Design system.
+- Authentication.
+- Database.
+- Onboarding.
+- Dashboard.
+- Subject and topic management.
+
+### Phase 2: Intelligent Preparation
+
+Implement:
+
+- Priority engine.
+- Study scheduler.
+- Adaptive rescheduling.
+- Past-paper management.
+- Historical topic analysis.
+- Progress dashboard.
+
+### Phase 3: AI Learning
+
+Implement:
+
+- AI Tutor.
+- Question image upload.
+- Step-by-step solving.
+- Handwritten answer evaluation.
+- Educational resource recommendations.
+- Surprise knowledge checks.
+
+### Phase 4: Examination Practice
+
+Implement:
+
+- MCQ quizzes.
+- Written questions.
+- Past-paper practice.
+- Mock examinations.
+- Revision system.
+- Performance analytics.
+
+### Phase 5: Collaboration
+
+Implement:
+
+- Private friends.
+- Challenge a friend.
+- Academic question discussions.
+- Teacher dashboard.
+- Parent dashboard.
+- Moderation.
+
+### Phase 6: Finalisation
+
+Implement:
+
+- Admin dashboard.
+- Privacy controls.
+- Security testing.
+- Responsive testing.
+- Error handling.
+- Deployment configuration.
+
+Prioritise working features over superficial completeness.
+
+If you cannot complete everything in one generation, finish each phase properly and continue from the existing project without replacing working functionality.
+
+# PART 32: CODE QUALITY AND DELIVERABLES
+
+Use a clean and modular architecture.
+
+Recommended stack:
+
+Frontend:
+- React.
+- TypeScript.
+- Vite.
+- Tailwind CSS.
+- Reusable UI components.
+- React Router.
+- Appropriate charting library.
+
+Backend:
+- Firebase Authentication.
+- Cloud Firestore.
+- Firebase Storage.
+- Firebase Cloud Functions or an appropriate secure server-side service.
+
+AI:
+- Google Gemini API.
+
+Use environment variables and secure secret management.
+
+Create:
+
+1. Complete frontend.
+2. Backend functions.
+3. Database structure.
+4. Firebase security rules.
+5. Reusable components.
+6. AI service integration.
+7. Error-handling utilities.
+8. Sample database data.
+9. README documentation.
+10. Environment configuration example.
+11. Installation instructions.
+12. Deployment instructions.
+
+Write maintainable, readable and well-structured code.
+
+Do not put the entire application in one enormous component.
+
+# PART 33: FINAL ACCEPTANCE CRITERIA
+
+Before declaring the application complete, verify these scenarios.
+
+**Scenario 1: New student**
+
+A student creates an account, selects an examination, adds subjects and receives a personalised preparation plan.
+
+**Scenario 2: Intelligent recommendations**
+
+A student opens the dashboard and receives a ranked list of topics with clear reasons for each recommendation.
+
+**Scenario 3: Past-paper analysis**
+
+A student uploads previous examination papers, the system extracts questions, identifies topics and calculates historical frequency.
+
+**Scenario 4: Surprise assessment**
+
+A student receives a recall question, answers it and sees the result reflected in their mastery and revision plan.
+
+**Scenario 5: AI Tutor**
+
+A student uploads an image of an unsolved Physics numerical and receives a correct, step-by-step explanation.
+
+**Scenario 6: Written answer evaluation**
+
+A student uploads a handwritten five-mark answer and receives an estimated marking breakdown and detailed feedback.
+
+**Scenario 7: Learning resources**
+
+A student opens a difficult topic and receives relevant educational videos and websites with working links.
+
+**Scenario 8: Challenge a friend**
+
+A student sends a private quiz challenge and both students can compare their results after completing it.
+
+**Scenario 9: Academic community**
+
+A student asks a question, receives an answer and sees whether the answer has been checked by a teacher or moderator.
+
+**Scenario 10: Teacher and parent**
+
+A student explicitly shares selected information, allowing a teacher or parent to see only the permitted read-only information.
+
+**Scenario 11: Adaptive preparation**
+
+A student misses two study sessions. The application recalculates the study schedule and explains the changes.
+
+**Scenario 12: Privacy**
+
+A student disables social features, blocks a user and verifies that private examination scores are not shared.
+
+All these scenarios must work using persistent data rather than simulated frontend-only interactions.
+
+# FINAL INSTRUCTION
+
+Start by examining the attached 51-screen PDF and understanding the existing ExamReady design.
+
+Then establish the project architecture, create the design system and implement the application.
+
+I want a professional, modern, fully functional educational technology platform that could be presented as a substantial undergraduate Computer Science semester project and demonstrated in front of a university supervisor.
+
+Do not reduce the project to a basic CRUD application.
+
+The most important feature is the integration of historical examination intelligence with personalised learning, continuous knowledge assessment and AI-based answer evaluation.
+
+Make the user experience intuitive enough for an intermediate-level student, but make the engineering architecture sophisticated enough to demonstrate meaningful software development, AI integration, database design, algorithmic thinking and system design.
+
+**Build ExamReady as a real application, not just a UI prototype.**

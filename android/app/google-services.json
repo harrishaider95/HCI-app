@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "562484852130",
+    "project_id": "examready-16195",
+    "storage_bucket": "examready-16195.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:562484852130:android:54629052f8e01080022efb",
+        "android_client_info": {
+          "package_name": "com.examready.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAhKGeDmxSbaxd5WkDVVedwyRgjNQ5QfxE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

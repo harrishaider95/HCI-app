@@ -434,7 +434,7 @@ fun GuessPaperActionsScreen(
                 },
                 "Study the topics first" to onStudyTopicsFirst
             ).forEach { (label, action) ->
-              ExamCard(onClick = { action(); Unit }) {
+                ExamCard(onClick = action) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,

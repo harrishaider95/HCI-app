@@ -1948,6 +1948,26 @@ class ExamReadyViewModel(
         _uiState.update { it.copy(quickRecallQuestion = mcq) }
     }
 
+    /** Called periodically while the app is open: pops a recall question up on its own. */
+    fun maybeAutoRecall(isInsideTimedExam: Boolean) {
+        val state = _uiState.value
+        if (isInsideTimedExam || !state.isAuthenticated || !state.prefs.quickRecallEnabled) return
+        if (state.quickRecallQuestion != null) return
+        val hour = java.time.LocalTime.now().hour
+        if (state.prefs.quietHoursEnabled && (hour >= 22 || hour < 7)) return
+
+        val store = getApplication<Application>().getSharedPreferences("recall_state", Context.MODE_PRIVATE)
+        val today = LocalDate.now().toString()
+        val count = if (store.getString("auto_day", "") == today) store.getInt("auto_count", 0) else 0
+        if (count >= state.prefs.quickRecallDailyMax) return
+        val now = System.currentTimeMillis()
+        if (now - store.getLong("auto_last", 0L) < 20 * 60 * 1000L) return
+
+        val mcq = state.questionBank.filter { it.type == "MCQ" }.randomOrNull() ?: return
+        store.edit().putString("auto_day", today).putInt("auto_count", count + 1).putLong("auto_last", now).apply()
+        _uiState.update { it.copy(quickRecallQuestion = mcq) }
+    }
+
     fun answerQuickRecall(question: QuestionBankItem, chosenIndex: Int) {
         val correct = chosenIndex == question.correctIndex
         val topic = _uiState.value.topics.firstOrNull { it.name.equals(question.chapterName, ignoreCase = true) }

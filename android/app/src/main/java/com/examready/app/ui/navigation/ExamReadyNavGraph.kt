@@ -25,6 +25,8 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import kotlinx.coroutines.delay
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -96,6 +98,16 @@ fun ExamReadyNavHost(
     val snackbarHostState = remember { SnackbarHostState() }
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route ?: "signup"
+
+    // Automatic Quick Recall pop-up while the app is open (never during a timed mock exam)
+    val routeNow by rememberUpdatedState(currentRoute)
+    LaunchedEffect(state.isAuthenticated) {
+        if (!state.isAuthenticated) return@LaunchedEffect
+        while (true) {
+            delay(5 * 60 * 1000L)
+            viewModel.maybeAutoRecall(isInsideTimedExam = routeNow == "mock_runner")
+        }
+    }
 
     var selectedCustomChapters by remember { mutableStateOf<List<String>>(emptyList()) }
     var tempOnboardingDate by remember { mutableStateOf(state.profile.examDate) }

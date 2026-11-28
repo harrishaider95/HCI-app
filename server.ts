@@ -14,8 +14,15 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 // Load firebase-applet-config.json for projectId (verifyIdToken requires no IAM)
+// FIREBASE_PROJECT_ID (env) wins so the Android app's Firebase project is the one used to verify logins.
 const firebaseConfigPath = path.resolve(__dirname, 'firebase-applet-config.json');
-const firebaseConfig = JSON.parse(fs.readFileSync(firebaseConfigPath, 'utf-8'));
+const fileConfig = fs.existsSync(firebaseConfigPath)
+  ? JSON.parse(fs.readFileSync(firebaseConfigPath, 'utf-8'))
+  : {};
+const firebaseConfig = {
+  ...fileConfig,
+  projectId: process.env.FIREBASE_PROJECT_ID || 'examready-16195',
+};
 
 const adminApp = getApps().length
   ? getApp()

@@ -41,7 +41,7 @@ class AppContainer(application: Application) {
 
     val database: ExamReadyDatabase by lazy { ExamReadyDatabase.getInstance(application) }
     val preferencesStore: UserPreferencesDataStore by lazy { UserPreferencesDataStore(application) }
-    val aiApi: ExamReadyAiApi by lazy { AiApiClient.create(auth) }
+    val aiApi: ExamReadyAiApi by lazy { com.examready.app.data.remote.FirebaseAiApi(firebaseApp) }
     val firestoreRepo: FirestoreRepository by lazy { FirestoreRepository(auth, firestore) }
     val connectivityObserver: ConnectivityObserver by lazy { ConnectivityObserver(application) }
 }
@@ -55,5 +55,6 @@ class ExamReadyApplication : Application() {
         container = AppContainer(this)
         NotificationChannels.ensureCreated(this)
         ReminderScheduler.scheduleDaily(this)
+        ReminderScheduler.scheduleRecall(this)
     }
 }

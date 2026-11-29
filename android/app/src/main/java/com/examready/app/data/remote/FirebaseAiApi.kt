@@ -23,7 +23,7 @@ class FirebaseAiApi(app: FirebaseApp) : ExamReadyAiApi {
 
     private val model by lazy {
         Firebase.ai(app, backend = GenerativeBackend.googleAI()).generativeModel(
-            modelName = "gemini-2.5-flash",
+            modelName = "gemini-3.8-flash",
             generationConfig = generationConfig {
                 responseMimeType = "application/json"
                 temperature = 0.4f

@@ -169,7 +169,20 @@ fun ExamReadyNavHost(
     }
 
     Scaffold(
-        snackbarHost = { SnackbarHost(snackbarHostState) },
+        snackbarHost = {
+            SnackbarHost(snackbarHostState) { data ->
+                androidx.compose.material3.Snackbar(
+                    containerColor = androidx.compose.ui.graphics.Color(0xFF1F2937),
+                    contentColor = androidx.compose.ui.graphics.Color.White,
+                    actionContentColor = androidx.compose.ui.graphics.Color(0xFF93C5FD)
+                ) {
+                    androidx.compose.material3.Text(
+                        data.visuals.message,
+                        color = androidx.compose.ui.graphics.Color.White
+                    )
+                }
+            }
+        },
         bottomBar = {
             if (showBottomBar) {
                 ExamReadyBottomBar(

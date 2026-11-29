@@ -17,18 +17,23 @@ import java.net.URLEncoder
  * no separate server and no API key inside the app. Implements the same interface
  * the Retrofit server client used, so the rest of the app is unchanged.
  */
-class FirebaseAiApi(app: FirebaseApp) : ExamReadyAiApi {
+class FirebaseAiApi(private val app: FirebaseApp) : ExamReadyAiApi {
 
     private val gson = Gson()
 
-    private val model by lazy {
-        Firebase.ai(app, backend = GenerativeBackend.googleAI()).generativeModel(
-            modelName = "gemini-3.8-flash",
-            generationConfig = generationConfig {
-                responseMimeType = "application/json"
-                temperature = 0.4f
-            }
-        )
+    private val genConfig = generationConfig {
+        responseMimeType = "application/json"
+        temperature = 0.4f
+    }
+
+    private fun build(app: FirebaseApp, name: String) =
+        Firebase.ai(app, backend = GenerativeBackend.googleAI())
+            .generativeModel(modelName = name, generationConfig = genConfig)
+
+    // Main model first; if it is busy/overloaded, fall back to lighter models.
+    private val models by lazy {
+        listOf("gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-2.5-flash-lite")
+            .map { build(app, it) }
     }
 
     // ---------------------------------------------------------------- helpers
@@ -50,10 +55,26 @@ class FirebaseAiApi(app: FirebaseApp) : ExamReadyAiApi {
     }
 
     private suspend fun <T> ask(request: Content, cls: Class<T>): T {
-        val raw = try {
-            model.generateContent(request).text
-        } catch (e: Exception) {
-            throw Exception(friendly(e))
+        var raw: String? = null
+        var lastError: Exception? = null
+        loop@ for (m in models) {
+            for (attempt in 0..1) {
+                try {
+                    raw = m.generateContent(request).text
+                    lastError = null
+                    break@loop
+                } catch (e: Exception) {
+                    lastError = e
+                    val msg = (e.message ?: "").lowercase()
+                    val busy = "demand" in msg || "overload" in msg || "503" in msg ||
+                        "unavailable" in msg || "no longer available" in msg || "not found" in msg || "404" in msg
+                    if (!busy) throw Exception(friendly(e))
+                    if (attempt == 0) kotlinx.coroutines.delay(1500)
+                }
+            }
+        }
+        if (lastError != null) {
+            throw Exception("The AI is very busy right now. Please try again in a minute.")
         }
         val cleaned = (raw ?: "{}").trim()
             .removePrefix("```json").removePrefix("```").removeSuffix("```").trim()

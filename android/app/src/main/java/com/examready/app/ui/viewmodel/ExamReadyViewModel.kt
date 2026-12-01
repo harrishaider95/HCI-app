@@ -424,6 +424,7 @@ class ExamReadyViewModel(
                     )
                 }
                 restoreExistingUserWorkspace(user.uid, profile, user.isEmailVerified)
+                syncVerifiedAccount()
                 _uiState.update { it.copy(loadingMessage = null) }
                 onSuccess(_uiState.value.profile.onboardingCompleted)
             } catch (e: Exception) {
@@ -488,6 +489,7 @@ class ExamReadyViewModel(
                 } else {
                     initializeCleanNewUserWorkspace(profile)
                 }
+                syncVerifiedAccount()
                 _uiState.update { it.copy(loadingMessage = null) }
                 onSuccess(_uiState.value.profile.onboardingCompleted)
             } catch (e: Exception) {
@@ -719,6 +721,40 @@ class ExamReadyViewModel(
         }
     }
 
+    /**
+     * Makes sure a VERIFIED account has its profile saved in Firestore and an invite code.
+     * Runs after sign-in, on app start and as soon as verification is detected.
+     */
+    private suspend fun syncVerifiedAccount() {
+        val user = container.auth.currentUser ?: return
+        if (!canSyncRemote()) return
+        val repo = container.firestoreRepo
+        val fetched = runCatching { repo.fetchUserProfile(user.uid) }
+        if (fetched.isSuccess && fetched.getOrNull() == null) {
+            val current = _uiState.value
+            val base = current.profile.copy(
+                uid = user.uid,
+                displayName = current.profile.displayName.ifBlank { user.displayName ?: "Student" },
+                email = current.profile.email.ifBlank { user.email ?: "" }
+            )
+            runCatching { repo.saveUserProfile(base) }
+            runCatching { repo.saveSubjectsBatch(user.uid, current.subjects) }
+            runCatching { repo.saveTopicsBatch(user.uid, current.topics) }
+            if (current.studyPlan.isNotEmpty()) runCatching { repo.saveStudyPlanBatch(user.uid, current.studyPlan) }
+        }
+        loadSocialAndPortalsData()
+    }
+
+    /** Called every few seconds while the email is still unverified, so the app notices by itself. */
+    fun silentVerificationCheck() {
+        val user = container.auth.currentUser ?: return
+        if (_uiState.value.isEmailVerified || _uiState.value.isDemoMode) return
+        viewModelScope.launch {
+            runCatching { user.reload().await() }
+            if (user.isEmailVerified) refreshEmailVerification()
+        }
+    }
+
     private fun resolveColdStartAuth() {
         val currentUser = container.auth.currentUser
         if (currentUser == null) {
@@ -770,6 +806,7 @@ class ExamReadyViewModel(
             } else {
                 initializeCleanNewUserWorkspace(profile)
             }
+            syncVerifiedAccount()
             _uiState.update { it.copy(isAuthLoading = false) }
         }
     }

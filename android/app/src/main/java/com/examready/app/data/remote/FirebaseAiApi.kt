@@ -30,9 +30,9 @@ class FirebaseAiApi(private val app: FirebaseApp) : ExamReadyAiApi {
         Firebase.ai(app, backend = GenerativeBackend.googleAI())
             .generativeModel(modelName = name, generationConfig = genConfig)
 
-    // Main model first; if it is busy/overloaded, fall back to lighter models.
+    // Fast, high-quota lite model first; fall back to the bigger model if it is busy.
     private val models by lazy {
-        listOf("gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-2.5-flash-lite")
+        listOf("gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-2.5-flash-lite")
             .map { build(app, it) }
     }
 
@@ -54,8 +54,17 @@ class FirebaseAiApi(private val app: FirebaseApp) : ExamReadyAiApi {
         }
     }
 
-    private suspend fun <T> ask(request: Content, cls: Class<T>): T {
-        var raw: String? = null
+    // Saved answers: the same question never uses the AI limit twice.
+    private val cachePrefs by lazy { app.applicationContext.getSharedPreferences("ai_cache", 0) }
+
+    private fun keyOf(prompt: String): String =
+        java.security.MessageDigest.getInstance("SHA-256")
+            .digest(prompt.toByteArray()).joinToString("") { "%02x".format(it) }
+
+    private suspend fun <T> ask(request: Content, cls: Class<T>, cacheText: String? = null): T {
+        val ck = cacheText?.let { keyOf(it) }
+        var raw: String? = ck?.let { cachePrefs.getString(it, null) }
+        if (raw != null) return parse(raw, cls)
         var lastError: Exception? = null
         loop@ for (m in models) {
             for (attempt in 0..1) {
@@ -76,6 +85,15 @@ class FirebaseAiApi(private val app: FirebaseApp) : ExamReadyAiApi {
         if (lastError != null) {
             throw Exception("The AI is very busy right now. Please try again in a minute.")
         }
+        val result = parse(raw, cls)
+        if (ck != null && raw != null) {
+            if (cachePrefs.all.size > 200) cachePrefs.edit().clear().apply()
+            cachePrefs.edit().putString(ck, raw).apply()
+        }
+        return result
+    }
+
+    private fun <T> parse(raw: String?, cls: Class<T>): T {
         val cleaned = (raw ?: "{}").trim()
             .removePrefix("```json").removePrefix("```").removeSuffix("```").trim()
         return try {
@@ -110,7 +128,7 @@ You are an expert Pakistani FSc/Board and Entry-Test tutor for ${request.subject
 ${request.questionText?.takeIf { it.isNotBlank() }?.let { "Student's confirmed question text: \"${it.take(3000)}\"" } ?: "Read the attached question image/PDF carefully."}
 Question type: ${request.questionType}.
 If an attached image is unreadable and no confirmed text was given, set isReadable=false and explain what is missing instead of guessing.
-Otherwise set isReadable=true and give a clear, student-friendly solution.
+Otherwise set isReadable=true and give a clear, short, student-friendly solution. Be concise: no extra text.
 Return JSON with exactly these fields:
 {"isReadable": boolean, "clarityNote": string, "extractedQuestion": string, "detectedTopic": string,
  "conceptRequired": string (brief principle/formula),
@@ -122,7 +140,7 @@ Return JSON with exactly these fields:
         return ask(content {
             if (hasFile) inlineData(decode(request.imageBase64!!), request.mimeType!!)
             text(prompt)
-        }, SolveQuestionResponse::class.java)
+        }, SolveQuestionResponse::class.java, if (hasFile) null else prompt)
     }
 
     // ---------------------------------------------------------------- 2. Evaluate
@@ -212,7 +230,7 @@ Details: "${request.body.take(3000)}"
 Write a clear, helpful, step-by-step draft answer a fellow student could post. Keep it under 250 words.
 Return JSON: {"draftAnswer": string}
 """.trimIndent()
-        return ask(content { text(prompt) }, CommunityDraftResponse::class.java)
+        return ask(content { text(prompt) }, CommunityDraftResponse::class.java, prompt)
     }
 
     // ---------------------------------------------------------------- 7. Resources
@@ -223,7 +241,7 @@ Write 4 short key learning takeaways for Pakistani ${request.classLevel} student
 and say what kind of video or article helps master it${if (request.language == "ur") " (mention Urdu/Hindi lectures)" else ""}.
 Return JSON: {"summary": string}
 """.trimIndent()
-        val s = ask(content { text(prompt) }, CommunityDraftResponse2::class.java)
+        val s = ask(content { text(prompt) }, CommunityDraftResponse2::class.java, prompt)
 
         val q = URLEncoder.encode("${request.topicName} ${request.subjectName} ${request.classLevel}", "UTF-8")
         val urduQ = URLEncoder.encode("${request.topicName} ${request.subjectName} urdu lecture", "UTF-8")

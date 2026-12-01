@@ -109,6 +109,15 @@ fun ExamReadyNavHost(
         }
     }
 
+    // While the email is unverified, quietly check every few seconds so the app notices verification by itself.
+    LaunchedEffect(state.isAuthenticated, state.isEmailVerified, state.isDemoMode) {
+        if (!state.isAuthenticated || state.isEmailVerified || state.isDemoMode) return@LaunchedEffect
+        while (true) {
+            delay(6000L)
+            viewModel.silentVerificationCheck()
+        }
+    }
+
     var selectedCustomChapters by remember { mutableStateOf<List<String>>(emptyList()) }
     var tempOnboardingDate by remember { mutableStateOf(state.profile.examDate) }
     var tempOnboardingHours by remember { mutableStateOf(state.profile.dailyHours) }

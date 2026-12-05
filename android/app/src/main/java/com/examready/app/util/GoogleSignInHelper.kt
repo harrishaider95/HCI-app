@@ -9,6 +9,7 @@ import androidx.credentials.exceptions.GetCredentialException
 import androidx.credentials.exceptions.NoCredentialException
 import com.examready.app.BuildConfig
 import com.google.android.libraries.identity.googleid.GetGoogleIdOption
+import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 
 object GoogleSignInHelper {
@@ -31,10 +32,16 @@ object GoogleSignInHelper {
                 .addCredentialOption(googleIdOption)
                 .build()
 
-            val response = credentialManager.getCredential(
-                context = context,
-                request = request
-            )
+            // First try the quick account list. If the phone has no saved Google account for this app,
+            // fall back to the full "Sign in with Google" sheet, which also lets the user add an account.
+            val response = try {
+                credentialManager.getCredential(context = context, request = request)
+            } catch (_: NoCredentialException) {
+                val fullSheet = GetCredentialRequest.Builder()
+                    .addCredentialOption(GetSignInWithGoogleOption.Builder(webClientId).build())
+                    .build()
+                credentialManager.getCredential(context = context, request = fullSheet)
+            }
             val credential = response.credential
             if (credential is CustomCredential &&
                 credential.type == GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL
@@ -49,7 +56,7 @@ object GoogleSignInHelper {
         } catch (e: NoCredentialException) {
             Result.failure(
                 IllegalStateException(
-                    "No Google account available or Android SHA-1 is not registered in Firebase Console for project ${BuildConfig.FIREBASE_PROJECT_ID}.",
+                    "Google sign-in could not start. Add a Google account in your phone Settings (Accounts), update Google Play services, then try again. If it still fails, use email sign-up instead.",
                     e
                 )
             )

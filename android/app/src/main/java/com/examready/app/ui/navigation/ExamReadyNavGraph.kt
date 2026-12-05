@@ -329,6 +329,8 @@ fun ExamReadyNavHost(
                             onOpenAnswerChecker = { navController.navigate("answer_checker") },
                             onTriggerQuickRecall = { viewModel.triggerQuickRecallCheck(isInsideTimedExam = false) },
                             onOpenSocialHub = { navController.navigate("social_portals") },
+                            onOpenNumericals = { navController.navigate("numerical_practice") },
+                            onOpenFormulas = { navController.navigate("formula_cards") },
                             onRefreshVerification = { viewModel.refreshEmailVerification() },
                             onResendVerification = { viewModel.resendVerificationEmail() },
                             onDismissFirstLaunch = { viewModel.dismissFirstLaunchHome() }
@@ -851,6 +853,12 @@ fun ExamReadyNavHost(
                             onExtractHandwriting = { uris, sub, q, ctx -> viewModel.runAnswerCheckerOcr(uris, sub, q, ctx) },
                             onEvaluateConfirmed = { sub, ch, q, txt, m -> viewModel.evaluateConfirmedHandwriting(sub, ch, q, txt, m) }
                         )
+                    }
+                    composable("numerical_practice") {
+                        com.examready.app.ui.screens.NumericalPracticeScreen(onBack = { navController.popBackStack() })
+                    }
+                    composable("formula_cards") {
+                        com.examready.app.ui.screens.FormulaCardsScreen(onBack = { navController.popBackStack() })
                     }
                     composable("social_portals") {
                         LaunchedEffect(Unit) {

@@ -62,6 +62,8 @@ fun HomeScreen(
     onOpenAnswerChecker: () -> Unit,
     onTriggerQuickRecall: () -> Unit,
     onOpenSocialHub: () -> Unit,
+    onOpenNumericals: () -> Unit = {},
+    onOpenFormulas: () -> Unit = {},
     onRefreshVerification: () -> Unit,
     onResendVerification: () -> Unit,
     onDismissFirstLaunch: () -> Unit
@@ -329,6 +331,15 @@ fun HomeScreen(
                         OutlinedButton(onClick = onOpenSocialHub, modifier = Modifier.weight(1f)) {
                             Icon(Icons.Outlined.AutoAwesome, contentDescription = null, modifier = Modifier.padding(end = 4.dp))
                             Text("Q&A & Portals")
+                        }
+                    }
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        OutlinedButton(onClick = onOpenNumericals, modifier = Modifier.weight(1f)) {
+                            Text("Numericals")
+                        }
+                        OutlinedButton(onClick = onOpenFormulas, modifier = Modifier.weight(1f)) {
+                            Text("Formula Cards")
                         }
                     }
                 }

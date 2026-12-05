@@ -1978,10 +1978,28 @@ class ExamReadyViewModel(
         }
     }
 
+    /** Smart pick: questions you got wrong come back more often, then weak chapters, then anything. */
+    private fun pickRecallQuestion(): QuestionBankItem? {
+        val state = _uiState.value
+        val mcqs = state.questionBank.filter { it.type == "MCQ" }
+        if (mcqs.isEmpty()) return null
+        val store = getApplication<Application>().getSharedPreferences("recall_state", Context.MODE_PRIVATE)
+        val wrongIds = store.getStringSet("wrong_ids", emptySet()) ?: emptySet()
+        val weakChapters = state.topics.sortedBy { it.masteryScore }.take(3).map { it.name.lowercase() }.toSet()
+        val missed = mcqs.filter { it.id in wrongIds }
+        val weak = mcqs.filter { it.chapterName.lowercase() in weakChapters }
+        val roll = kotlin.random.Random.nextInt(100)
+        return when {
+            roll < 50 && missed.isNotEmpty() -> missed.random()
+            roll < 80 && weak.isNotEmpty() -> weak.random()
+            else -> mcqs.random()
+        }
+    }
+
     fun triggerQuickRecallCheck(isInsideTimedExam: Boolean) {
         val state = _uiState.value
         if (isInsideTimedExam || !state.prefs.quickRecallEnabled) return
-        val mcq = state.questionBank.filter { it.type == "MCQ" }.randomOrNull() ?: return
+        val mcq = pickRecallQuestion() ?: return
         _uiState.update { it.copy(quickRecallQuestion = mcq) }
     }
 
@@ -2000,13 +2018,19 @@ class ExamReadyViewModel(
         val now = System.currentTimeMillis()
         if (now - store.getLong("auto_last", 0L) < 20 * 60 * 1000L) return
 
-        val mcq = state.questionBank.filter { it.type == "MCQ" }.randomOrNull() ?: return
+        val mcq = pickRecallQuestion() ?: return
         store.edit().putString("auto_day", today).putInt("auto_count", count + 1).putLong("auto_last", now).apply()
         _uiState.update { it.copy(quickRecallQuestion = mcq) }
     }
 
     fun answerQuickRecall(question: QuestionBankItem, chosenIndex: Int) {
         val correct = chosenIndex == question.correctIndex
+        run {
+            val store = getApplication<Application>().getSharedPreferences("recall_state", Context.MODE_PRIVATE)
+            val wrong = (store.getStringSet("wrong_ids", emptySet()) ?: emptySet()).toMutableSet()
+            if (correct) wrong.remove(question.id) else wrong.add(question.id)
+            store.edit().putStringSet("wrong_ids", wrong).apply()
+        }
         val topic = _uiState.value.topics.firstOrNull { it.name.equals(question.chapterName, ignoreCase = true) }
         if (topic != null) {
             addOrUpdateTopic(Sm2RetentionEngine.updateTopicMasteryAndSM2(topic, LearningSignal(recallCorrect = correct)))

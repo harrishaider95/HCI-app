@@ -65,6 +65,15 @@ jobs:
             echo "::warning::KEYSTORE_BASE64 not set - build will use a random debug key and Google sign-in will fail."
           fi
 
+      - name: Show signing fingerprint (for Firebase / Google sign-in check)
+        run: |
+          if [ -n "$KEYSTORE_PATH" ]; then
+            echo "Registered in google-services.json should be: a5:de:5b:6b:77:c3:74:e2:bd:6b:1d:b6:0f:2d:49:d3:c0:42:3a:ef"
+            keytool -list -v -keystore "$KEYSTORE_PATH" -alias "$KEY_ALIAS" -storepass "$KEYSTORE_PASSWORD" | grep -E "SHA1|SHA-1" || true
+          else
+            echo "NO KEYSTORE: this build uses a random debug key. Google sign-in cannot work."
+          fi
+
       - name: Make gradlew executable
         run: chmod +x gradlew
 

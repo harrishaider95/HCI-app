@@ -54,6 +54,12 @@ class FirebaseAiApi(private val app: FirebaseApp) : ExamReadyAiApi {
         }
     }
 
+    /** If the student turned on "Explain in Urdu", the AI writes its explanations in Urdu. */
+    private fun urduNote(): String =
+        if (app.applicationContext.getSharedPreferences("ai_settings", 0).getBoolean("urdu", false))
+            "\nWrite the explanation, steps, tips and comments in simple Urdu (Urdu script). Keep formulas, numbers and units in English."
+        else ""
+
     // Saved answers: the same question never uses the AI limit twice.
     private val cachePrefs by lazy { app.applicationContext.getSharedPreferences("ai_cache", 0) }
 
@@ -128,7 +134,7 @@ You are an expert Pakistani FSc/Board and Entry-Test tutor for ${request.subject
 ${request.questionText?.takeIf { it.isNotBlank() }?.let { "Student's confirmed question text: \"${it.take(3000)}\"" } ?: "Read the attached question image/PDF carefully."}
 Question type: ${request.questionType}.
 If an attached image is unreadable and no confirmed text was given, set isReadable=false and explain what is missing instead of guessing.
-Otherwise set isReadable=true and give a clear, short, student-friendly solution. Be concise: no extra text.
+Otherwise set isReadable=true and give a clear, short, student-friendly solution. Be concise: no extra text.${urduNote()}
 Return JSON with exactly these fields:
 {"isReadable": boolean, "clarityNote": string, "extractedQuestion": string, "detectedTopic": string,
  "conceptRequired": string (brief principle/formula),
@@ -158,7 +164,7 @@ Return JSON: {"isReadable": boolean, "hasDiagram": boolean, "clarityNote": strin
 You are a strict but fair ${request.board} ${request.examType} examiner for ${request.subjectName}${request.chapterName?.let { " ($it)" } ?: ""}.
 Question (${request.totalMarks} marks): "${request.questionText.take(3000)}"
 ${request.handwrittenTextOverride?.takeIf { it.isNotBlank() }?.let { "Student's answer text: \"${it.take(6000)}\"" } ?: "Read the student's handwritten answer from the attached image(s)."}
-Mark it out of ${request.totalMarks} using a typical board marking scheme. Be honest; do not inflate marks.
+Mark it out of ${request.totalMarks} using a typical board marking scheme. Be honest; do not inflate marks.${urduNote()}
 Return JSON with exactly these fields:
 {"isReadable": boolean, "hasDiagram": boolean, "clarityNote": string, "extractedHandwriting": string,
  "estimatedMarks": number, "rubricSourceLabel": string (e.g. "Estimated from ${request.board} marking pattern"),

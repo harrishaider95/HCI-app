@@ -11,6 +11,8 @@ import com.examready.app.worker.NotificationChannels
 import com.examready.app.worker.ReminderScheduler
 import com.google.firebase.FirebaseApp
 import com.google.firebase.FirebaseOptions
+import com.google.firebase.appcheck.FirebaseAppCheck
+import com.google.firebase.appcheck.playintegrity.PlayIntegrityAppCheckProviderFactory
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.FirebaseFirestoreSettings
@@ -28,6 +30,14 @@ class AppContainer(application: Application) {
                 .setGcmSenderId(BuildConfig.FIREBASE_SENDER_ID)
                 .build()
         )
+
+    init {
+        // App Check: proves to Firebase that requests come from the real ExamReady app.
+        runCatching {
+            FirebaseAppCheck.getInstance(firebaseApp)
+                .installAppCheckProviderFactory(PlayIntegrityAppCheckProviderFactory.getInstance())
+        }
+    }
 
     val auth: FirebaseAuth by lazy { FirebaseAuth.getInstance(firebaseApp) }
 

@@ -591,7 +591,8 @@ fun QuickRecallDialog(
                 )
                 Spacer(modifier = Modifier.height(8.dp))
             }
-            Spacer(modifier = Modifier.height(6.dp))
+            HelpLinks(topic = question.chapterName, subject = question.subjectName)
+            Spacer(modifier = Modifier.height(10.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedButton(onClick = onDismiss, modifier = Modifier.weight(1f)) { Text("Later") }
                 Button(

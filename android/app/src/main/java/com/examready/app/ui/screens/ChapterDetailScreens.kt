@@ -277,10 +277,10 @@ fun ChapterDetailScreen(
     if (showResourcesSheet) {
         ModalBottomSheet(onDismissRequest = { showResourcesSheet = false }, containerColor = ExamReadyColors.Surface) {
             Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text("Verified Learning Resources", style = MaterialTheme.typography.titleLarge)
+                Text("Learning Help", style = MaterialTheme.typography.titleLarge)
                 val bundle = state.learningResourcesBundle
                 if (bundle == null) {
-                    Text("Fetching Google Search-grounded guides & video tutorials...", style = MaterialTheme.typography.bodyMedium)
+                    Text("Getting key points and links...", style = MaterialTheme.typography.bodyMedium)
                 } else {
                     Text(bundle.summary, style = MaterialTheme.typography.bodyMedium)
                     bundle.resources.forEach { res ->

@@ -24,6 +24,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.examready.app.ui.components.ExamCard
 import com.examready.app.ui.components.ExamReadyTopBar
+import com.examready.app.ui.components.HelpLinks
 import com.examready.app.ui.components.SemanticTag
 import com.examready.app.ui.theme.ExamReadyColors
 
@@ -142,6 +143,8 @@ fun FormulaCardsScreen(onBack: () -> Unit) {
                         Text(card.formula, style = MaterialTheme.typography.titleMedium, color = ExamReadyColors.Primary)
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(card.note, style = MaterialTheme.typography.bodySmall, color = ExamReadyColors.OnSurfaceVariant)
+                        Spacer(modifier = Modifier.height(8.dp))
+                        HelpLinks(topic = card.title + " " + card.chapter, subject = card.subject)
                     } else {
                         Spacer(modifier = Modifier.height(4.dp))
                         Text("Tap to reveal", style = MaterialTheme.typography.bodySmall, color = ExamReadyColors.OnSurfaceVariant)

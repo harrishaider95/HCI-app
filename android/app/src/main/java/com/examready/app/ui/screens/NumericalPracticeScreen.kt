@@ -26,6 +26,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.examready.app.ui.components.ExamCard
 import com.examready.app.ui.components.ExamReadyTopBar
+import com.examready.app.ui.components.HelpLinks
 import com.examready.app.ui.components.McqOptionCard
 import com.examready.app.ui.components.SemanticTag
 import com.examready.app.ui.theme.ExamReadyColors
@@ -326,6 +327,8 @@ fun NumericalPracticeScreen(onBack: () -> Unit) {
                     )
                     Spacer(modifier = Modifier.height(6.dp))
                     Text(item.solution, style = MaterialTheme.typography.bodyMedium)
+                    Spacer(modifier = Modifier.height(10.dp))
+                    HelpLinks(topic = item.topic, subject = item.subject)
                 }
             }
 

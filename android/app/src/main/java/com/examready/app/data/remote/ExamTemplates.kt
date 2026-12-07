@@ -137,9 +137,10 @@ object ExamTemplates {
                     historicalMarks = marks,
                     frequencyCount = freq,
                     totalPapersAnalyzed = 6,
-                    status = status,
-                    masteryScore = mastery,
-                    lastQuizScore = quiz,
+                    // Every new student starts from zero. Progress comes only from what they do.
+                    status = TopicStatus.NOT_STARTED.label,
+                    masteryScore = 0,
+                    lastQuizScore = null,
                     keyPoints = keyPts,
                     weakConcepts = weak
                 )
